@@ -1,0 +1,13 @@
+Loaded trained model from nav_dqn_corridor.pt
+Goal set: 1.2m at 0 degrees from start.
+Starting in 9 seconds -- place robot at its start position now...
+Step   0 | action: forward    | pos: ( 0.000,  0.000) | dist to goal:  1.20m | sensors F/L/R: 1.13/0.83/2.00m | L/R pulses:      0/     0
+Step   1 | action: forward    | pos: ( 0.077,  0.001) | dist to goal:  1.12m | sensors F/L/R: 1.12/0.83/2.00m | L/R pulses:    692/   747
+Step   2 | action: forward    | pos: ( 0.229,  0.005) | dist to goal:  0.97m | sensors F/L/R: 1.12/0.81/2.00m | L/R pulses:   2089/  2210
+Step   3 | action: forward    | pos: ( 0.402,  0.015) | dist to goal:  0.80m | sensors F/L/R: 1.07/0.76/2.00m | L/R pulses:   3685/  3881
+Step   4 | action: forward    | pos: ( 0.584,  0.029) | dist to goal:  0.62m | sensors F/L/R: 0.91/0.73/2.00m | L/R pulses:   5381/  5611
+Step   5 | action: forward    | pos: ( 0.769,  0.046) | dist to goal:  0.43m | sensors F/L/R: 0.62/0.72/1.93m | L/R pulses:   7100/  7385
+Step   6 | action: turn right | pos: ( 0.954,  0.066) | dist to goal:  0.26m | sensors F/L/R: 0.59/0.86/1.84m | L/R pulses:   8824/  9163
+
+GOAL REACHED.
+Motors stopped.
