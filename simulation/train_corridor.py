@@ -98,6 +98,16 @@ def main():
     episode_outcomes = []  # "goal", "collision", or "timeout"
     start_time = time.time()
 
+    # Track the best rolling success rate seen so far, and save the
+    # model whenever a new best is hit -- protects against DQN's known
+    # tendency to occasionally destabilize late in training (once
+    # exploration nearly stops, the network can drift into a bad state
+    # and not fully recover before training ends). Without this, the
+    # script would always save whatever the LAST episode's weights
+    # happened to be, even if that was mid-collapse.
+    best_success_rate = -1.0
+    window = min(100, NUM_EPISODES)
+
     for episode in range(1, NUM_EPISODES + 1):
         state, _ = env.reset()
         episode_reward = 0.0
@@ -124,6 +134,15 @@ def main():
         episode_rewards.append(episode_reward)
         episode_outcomes.append(outcome)
 
+        # check the rolling window every episode (cheap) so we catch the
+        # best point even if it falls between PRINT_EVERY checkpoints
+        if episode >= window:
+            recent_window_outcomes = episode_outcomes[-window:]
+            current_success_rate = recent_window_outcomes.count("goal") / window
+            if current_success_rate > best_success_rate:
+                best_success_rate = current_success_rate
+                agent.save(SAVE_PATH)
+
         if episode % PRINT_EVERY == 0:
             recent_rewards = episode_rewards[-PRINT_EVERY:]
             recent_outcomes = episode_outcomes[-PRINT_EVERY:]
@@ -135,12 +154,12 @@ def main():
                 f"avg reward: {np.mean(recent_rewards):7.2f} | "
                 f"success: {success_rate:5.1%} | "
                 f"collision: {collision_rate:5.1%} | "
+                f"best (window={window}): {best_success_rate:5.1%} | "
                 f"epsilon: {agent.epsilon():.3f} | "
                 f"elapsed: {elapsed:6.1f}s"
             )
 
-    agent.save(SAVE_PATH)
-    print(f"\nTraining complete. Model saved to {SAVE_PATH}")
+    print(f"\nTraining complete. Best checkpoint (success rate {best_success_rate:.1%} over a {window}-episode window) saved to {SAVE_PATH}")
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 4))
 
